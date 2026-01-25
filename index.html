@@ -9,252 +9,188 @@
     <style>
         body {
             font-family: 'Roboto', sans-serif;
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            color: #495057;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
         }
-        .navbar {
-            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        .navbar-brand, .nav-link {
-            color: white !important;
-            font-weight: bold;
-        }
-        .navbar-nav .nav-link:hover {
-            color: #ffc107 !important;
-        }
-        .section {
-            padding: 80px 0;
+        .cv-container {
+            max-width: 800px;
+            margin: 0 auto;
             background: white;
-            margin-bottom: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
         }
         .profile-img {
-            width: 150px;
-            height: 150px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
-            border: 5px solid #007bff;
-            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+            border: 3px solid #007bff;
+            margin-bottom: 15px;
         }
-        .card {
-            border: none;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
+        .section {
+            margin-bottom: 30px;
         }
-        .card:hover {
-            transform: translateY(-5px);
+        .section h2 {
+            color: #007bff;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            font-size: 1.5rem;
         }
-        .btn-primary {
-            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-            border: none;
+        .job, .education {
+            margin-bottom: 20px;
         }
-        .btn-primary:hover {
-            background: #0056b3;
+        .job h5, .education h5 {
+            color: #495057;
+            font-weight: bold;
         }
-        footer {
-            background: #343a40;
-            color: white;
-            padding: 20px 0;
-            text-align: center;
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
         }
+        .skill {
+            background: #e9ecef;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        .contact a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .contact a:hover {
+            text-decoration: underline;
+        }
+        /* Optimización para impresión */
+        @media print {
+            body { background: white; }
+            .cv-container { box-shadow: none; padding: 0; }
+            .no-print { display: none; }
+        }
+        /* Responsive */
         @media (max-width: 768px) {
-            .section { padding: 40px 0; }
+            .cv-container { padding: 20px; }
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <a class="navbar-brand" href="#">Jesús Carlos García</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item"><a class="nav-link" href="#perfil">Perfil</a></li>
-                <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
-                <li class="nav-item"><a class="nav-link" href="#educacion">Educación</a></li>
-                <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
-                <li class="nav-item"><a class="nav-link" href="#portafolio">Portafolio</a></li>
-                <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
-            </ul>
-        </div>
-    </nav>
+    <div class="cv-container">
+        <header class="header">
+            <img src="assets/images/profile.jpg" alt="Foto de perfil" class="profile-img">
+            <h1>Jesús Carlos García</h1>
+            <p>Supervisor Eléctrico-Instrumental</p>
+            <p>Tartagal, Salta, Argentina | jesusgarcia.231286@gmail.com | +54 3883292189</p>
+            <p><a href="https://linkedin.com/in/jesus-carlos-garcia-491890151" target="_blank">LinkedIn</a> | DNI: 32.934.425 | CUIL: 20-32934425-9</p>
+        </header>
 
-    <div class="container mt-5">
-        <section id="perfil" class="section">
-            <div class="row">
-                <div class="col-md-4 text-center">
-                    <img src="assets/images/profile.jpg" alt="Foto de perfil de Jesús Carlos García" class="profile-img">
-                </div>
-                <div class="col-md-8">
-                    <h2>Perfil Profesional</h2>
-                    <p>Supervisor Eléctrico-Instrumental con sólida experiencia en mantenimiento industrial, integración de sistemas automatizados y validación visual de obra. Especialista en instrumentación, trazabilidad técnica y alineación con normativas ISO. Lidera relevamientos de campo, coordinación con contratistas y documentación técnica de proyectos. Proactivo, meticuloso y orientado a la mejora continua. Residente en Tartagal, con disponibilidad inmediata para desempeñarse en roles operativos y técnicos.</p>
-                    <p><strong>Ubicación:</strong> Tartagal, Salta, Argentina | <strong>Email:</strong> jesusgarcia.231286@gmail.com | <strong>Teléfono:</strong> +54 3883292189</p>
-                    <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/jesus-carlos-garcia-491890151" target="_blank">linkedin.com/in/jesus-carlos-garcia-491890151</a></p>
-                    <p><strong>DNI:</strong> 32.934.425 | <strong>CUIL:</strong> 20-32934425-9</p>
-                </div>
-            </div>
+        <section class="section" id="perfil">
+            <h2>Perfil Profesional</h2>
+            <p>Supervisor Eléctrico-Instrumental con sólida experiencia en mantenimiento industrial, integración de sistemas automatizados y validación visual de obra. Especialista en instrumentación, trazabilidad técnica y alineación con normativas ISO. Lidera relevamientos de campo, coordinación con contratistas y documentación técnica de proyectos. Proactivo, meticuloso y orientado a la mejora continua. Disponibilidad inmediata para roles operativos y técnicos.</p>
         </section>
 
-        <section id="experiencia" class="section">
+        <section class="section" id="experiencia">
             <h2>Experiencia Profesional</h2>
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h5>Supervisor Eléctrico-Instrumental - Sales de Jujuy S.A</h5>
-                    <p class="text-muted">2024 – Octubre 2024</p>
-                    <ul>
-                        <li>Validación visual de obra y trazabilidad técnica</li>
-                        <li>Integración de sistemas Siemens S7-1500, ET 200SP y HMI</li>
-                        <li>Coordinación con contratistas y gestión documental</li>
-                        <li>Redacción de procedimientos, matrices de riesgos y alineación con normas ISO</li>
-                    </ul>
-                </div>
+            <div class="job">
+                <h5>Supervisor Eléctrico-Instrumental - Sales de Jujuy S.A</h5>
+                <p><em>2024 – Octubre 2024</em></p>
+                <ul>
+                    <li>Validación visual de obra y trazabilidad técnica.</li>
+                    <li>Integración de sistemas Siemens S7-1500, ET 200SP y HMI.</li>
+                    <li>Coordinación con contratistas y gestión documental.</li>
+                    <li>Redacción de procedimientos, matrices de riesgos y alineación con normas ISO.</li>
+                </ul>
             </div>
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h5>Técnico Especialista en Instrumentación Industrial - Natural Servicios Industriales SRL</h5>
-                    <p class="text-muted">2023 - 2024</p>
-                    <ul>
-                        <li>Mantenimiento de planta de carbonato de litio</li>
-                        <li>Instalación de sensores, calibración y diagnóstico de fallas</li>
-                        <li>Interpretación de planos eléctricos y neumáticos</li>
-                    </ul>
-                </div>
+            <div class="job">
+                <h5>Técnico Especialista en Instrumentación Industrial - Natural Servicios Industriales SRL</h5>
+                <p><em>2023 - 2024</em></p>
+                <ul>
+                    <li>Mantenimiento de planta de carbonato de litio.</li>
+                    <li>Instalación de sensores, calibración y diagnóstico de fallas.</li>
+                    <li>Interpretación de planos eléctricos y neumáticos.</li>
+                </ul>
             </div>
-            <!-- Agrega más experiencias aquí -->
+            <div class="job">
+                <h5>Técnico Instrumentista / Conexionista Eléctrico - Control Loop S.A</h5>
+                <p><em>2023</em></p>
+                <ul>
+                    <li>Precomisionado y puesta en marcha de planta Stage 2.</li>
+                    <li>Parametrización de instrumentos y control de lazo de corriente.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <h5>Electricista Fotovoltaico - Solar Energy Argentina</h5>
+                <p><em>2023</em></p>
+                <ul>
+                    <li>Instalación y mantenimiento de sistemas solares.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <h5>Montador Electricista de Planta - Agro Cotton S.A</h5>
+                <p><em>2019 - 2020</em></p>
+                <ul>
+                    <li>Automatización de prensas hidráulicas.</li>
+                    <li>Montaje de tableros CCM y mantenimiento de celdas de media tensión.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <h5>Técnico Electromecánico - Clínica San Antonio S.A</h5>
+                <p><em>2016 - 2019</em></p>
+                <ul>
+                    <li>Mantenimiento de activos críticos.</li>
+                    <li>Instalación de sistemas eléctricos aislados.</li>
+                    <li>Gestión de grupos electrógenos y autoclaves.</li>
+                </ul>
+            </div>
         </section>
 
-        <section id="educacion" class="section">
+        <section class="section" id="educacion">
             <h2>Formación Académica</h2>
-            <div class="card">
-                <div class="card-body">
-                    <h5>Técnico Superior en Mantenimiento Industrial</h5>
-                    <p>Instituto Politécnico Modelo Nº 6035, Salta | Egreso: 2015 | Promedio general: 8.87</p>
-                    <h6>Certificaciones Destacadas</h6>
-                    <ul>
-                        <li>Gestión y Administración de Proyectos de Automatización - UTN.BA (2025)</li>
-                        <li>Programación de PLC S7-1500 de Siemens con TIA Portal - UTN (2025)</li>
-                        <li>Experto en Instrumentación y Control Industrial - Formación Industrial (2025)</li>
-                        <!-- Agrega más -->
-                    </ul>
-                </div>
+            <div class="education">
+                <h5>Técnico Superior en Mantenimiento Industrial</h5>
+                <p>Instituto Politécnico Modelo Nº 6035, Salta | Egreso: 2015 | Promedio: 8.87</p>
             </div>
+            <h5>Certificaciones Destacadas</h5>
+            <ul>
+                <li>Gestión y Administración de Proyectos de Automatización - UTN.BA (2025)</li>
+                <li>Programación de PLC S7-1500 de Siemens con TIA Portal - UTN (2025)</li>
+                <li>Experto en Instrumentación y Control Industrial - Formación Industrial (2025)</li>
+                <li>Instrumentación y Automatización Industrial – Nivel Intermedio/Avanzado - Proactiva HR (2023)</li>
+                <li>Automatización y Robótica - CFAP (2022)</li>
+            </ul>
         </section>
 
-        <section id="habilidades" class="section">
+        <section class="section" id="habilidades">
             <h2>Habilidades</h2>
-            <div class="d-flex flex-wrap justify-content-center">
-                <span class="badge badge-primary p-2 m-1">Instrumentación Industrial</span>
-                <span class="badge badge-primary p-2 m-1">Programación de PLC (Siemens S7-1500)</span>
-                <span class="badge badge-primary p-2 m-1">Mantenimiento Eléctrico y Automatización</span>
-                <span class="badge badge-primary p-2 m-1">Normativas ISO y Gestión de Riesgos</span>
-                <span class="badge badge-primary p-2 m-1">Coordinación de Proyectos</span>
-                <span class="badge badge-primary p-2 m-1">Documentación Técnica</span>
+            <div class="skills">
+                <span class="skill">Instrumentación Industrial</span>
+                <span class="skill">Programación de PLC (Siemens S7-1500)</span>
+                <span class="skill">Mantenimiento Eléctrico y Automatización</span>
+                <span class="skill">Normativas ISO y Gestión de Riesgos</span>
+                <span class="skill">Coordinación de Proyectos</span>
+                <span class="skill">Documentación Técnica</span>
+                <span class="skill">Interpretación de Planos</span>
+                <span class="skill">Calibración de Sensores</span>
             </div>
         </section>
 
-        <section id="portafolio" class="section">
-            <h2>Portafolio</h2>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="card">
-                        <img src="assets/images/project1.jpg" class="card-img-top" alt="Proyecto 1">
-                        <div class="card-body">
-                            <h5>Integración de Sistemas Siemens en Planta Industrial</h5>
-                            <p>Proyecto de integración de PLC S7-1500 para automatización en una planta de litio.</p>
-                            <a href="#" class="btn btn-primary">Ver más</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card">
-                        <img src="assets/images/project2.jpg" class="card-img-top" alt="Proyecto 2">
-                        <div class="card-body">
-                            <h5>Mantenimiento de Instrumentación en Planta de Carbonato de Litio</h5>
-                            <p>Diagnóstico y calibración de sensores en una planta industrial.</p>
-                            <a href="#" class="btn btn-primary">Ver más</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Agrega más proyectos -->
-            </div>
-        </section>
-
-        <section id="blog" class="section">
-            <h2>Blog Técnico</h2>
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h5>Introducción a la Programación de PLC Siemens S7-1500</h5>
-                    <p class="text-muted">Fecha: 15 de enero de 2025 | Categoría: Automatización</p>
-                    <p>En este artículo, exploramos los fundamentos de la programación de PLC usando TIA Portal.</p>
-                    <a href="#" class="btn btn-primary">Leer más</a>
-                </div>
-            </div>
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h5>Normativas ISO en Mantenimiento Industrial</h5>
-                    <p class="text-muted">Fecha: 10 de diciembre de 2024 | Categoría: Normativas</p>
-                    <p>Una guía sobre cómo alinear proyectos de mantenimiento con estándares ISO.</p>
-                    <a href="#" class="btn btn-primary">Leer más</a>
-                </div>
-            </div>
-            <!-- Agrega más artículos -->
-        </section>
-
-        <section id="contacto" class="section">
+        <section class="section contact" id="contacto">
             <h2>Contacto</h2>
             <p>Referencias disponibles bajo solicitud.</p>
-            <p>Descarga mi CV completo: <a href="assets/docs/cv-jesus-garcia.pdf" download class="btn btn-primary">CV en PDF</a></p>
-            <h6>Subir Archivos (Prueba)</h6>
-            <input type="file" id="file-input" class="form-control mb-2">
-            <button id="upload-btn" class="btn btn-primary">Subir Archivo</button>
-            <p id="upload-result"></p>
+            <p>Descarga mi CV completo: <a href="assets/docs/cv-jesus-garcia.pdf" download>CV en PDF</a></p>
         </section>
     </div>
-
-    <footer>
-        <p>&copy; 2023 Jesús Carlos García. Todos los derechos reservados.</p>
-    </footer>
 
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Menú móvil
-        $('.navbar-toggler').on('click', function() {
-            $('#navbarNav').toggleClass('show');
-        });
-
-        // Animaciones simples
-        $(document).ready(function() {
-            $('.card').each(function(index) {
-                $(this).delay(200 * index).animate({opacity: 1}, 500);
-            });
-        });
-
-        // Upload a Cloudinary (reemplaza con tus claves)
-        const cloudName = 'tu-cloud-name'; // Obtén de cloudinary.com
-        const uploadPreset = 'tu-preset'; // Configura en Cloudinary
-
-        document.getElementById('upload-btn').addEventListener('click', () => {
-            const file = document.getElementById('file-input').files[0];
-            if (!file) return alert('Selecciona un archivo');
-            const formData = new FormData();
-            formData.append('file', file);
-            formData.append('upload_preset', uploadPreset);
-
-            fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('upload-result').innerText = 'Archivo subido: ' + data.secure_url;
-                // Aquí puedes agregar lógica para mostrar la imagen/PDF en el sitio
-            })
-            .catch(error => console.error('Error:', error));
-        });
+        // Menú simple si agregas navegación (opcional)
+        // Sin JS pesado para mantenerlo estático y profesional
     </script>
 </body>
 </html>
