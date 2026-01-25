@@ -5,123 +5,159 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV - Jesús Carlos García</title>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         body {
             font-family: 'Roboto', sans-serif;
-            background: linear-gradient(135deg, #f4f7fa 0%, #e8f4f8 100%);
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e8f5 100%);
             color: #333;
-            line-height: 1.6;
+            line-height: 1.7;
         }
         .cv-container {
-            max-width: 900px;
-            margin: 20px auto;
+            max-width: 950px;
+            margin: 30px auto;
             background: white;
-            padding: 50px;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
         }
         .header {
-            text-align: center;
-            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 50%, #28a745 100%);
             color: white;
-            padding: 40px 20px;
-            border-radius: 10px 10px 0 0;
-            margin-bottom: 30px;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, #007bff, #28a745);
         }
         .profile-img {
-            width: 140px;
-            height: 140px;
+            width: 150px;
+            height: 150px;
             border-radius: 50%;
-            border: 4px solid white;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: 5px solid white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
             margin-bottom: 20px;
         }
         .header h1 {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             font-weight: 700;
             margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
         }
         .header p {
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             margin: 5px 0;
+            font-weight: 400;
+        }
+        .header a {
+            color: #ffeb3b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .header a:hover {
+            text-decoration: underline;
         }
         .section {
-            margin-bottom: 40px;
-            padding: 20px;
+            margin-bottom: 50px;
+            padding: 30px;
             background: #f8f9fa;
-            border-radius: 8px;
-            border-left: 5px solid #007bff;
+            border-radius: 10px;
+            margin: 20px;
+            border-left: 6px solid #007bff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        .section:hover {
+            transform: translateY(-2px);
         }
         .section h2 {
             color: #007bff;
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 700;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             display: flex;
             align-items: center;
         }
         .section h2 i {
-            margin-right: 10px;
+            margin-right: 15px;
             color: #28a745;
+            font-size: 1.5rem;
         }
         .job, .education {
-            margin-bottom: 25px;
-            padding: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
             background: white;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #28a745;
         }
         .job h5, .education h5 {
             color: #495057;
             font-weight: 600;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
         }
         .job p, .education p {
             color: #6c757d;
             font-style: italic;
+            font-weight: 500;
         }
         .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
         }
         .skill {
+            position: relative;
             background: linear-gradient(135deg, #007bff 0%, #28a745 100%);
             color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+            padding: 12px 20px;
+            border-radius: 25px;
             font-weight: 500;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+        }
+        .skill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            border-radius: 25px;
         }
         .contact {
             text-align: center;
-        }
-        .contact a {
-            color: #007bff;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .contact a:hover {
-            text-decoration: underline;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
         }
         .contact i {
-            margin-right: 8px;
+            margin-right: 10px;
+            color: #007bff;
         }
         /* Optimización para impresión */
         @media print {
             body { background: white; }
-            .cv-container { box-shadow: none; padding: 20px; }
+            .cv-container { box-shadow: none; margin: 0; }
             .header { background: #007bff; color: white; }
             .no-print { display: none; }
         }
         /* Responsive */
         @media (max-width: 768px) {
-            .cv-container { padding: 20px; }
-            .header { padding: 30px 15px; }
-            .header h1 { font-size: 2rem; }
-            .section { padding: 15px; }
+            .cv-container { margin: 10px; padding: 0; }
+            .header { padding: 30px 20px; }
+            .header h1 { font-size: 2.2rem; }
+            .section { padding: 20px; margin: 10px; }
+            .skills { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -133,12 +169,12 @@
             <p>Supervisor Eléctrico-Instrumental</p>
             <p><i class="fas fa-map-marker-alt"></i> Tartagal, Salta, Argentina</p>
             <p><i class="fas fa-envelope"></i> jesusgarcia.231286@gmail.com | <i class="fas fa-phone"></i> +54 3883292189</p>
-            <p><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/jesus-carlos-garcia-491890151" target="_blank" style="color: white;">linkedin.com/in/jesus-carlos-garcia-491890151</a></p>
+            <p><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/jesus-carlos-garcia-491890151" target="_blank">linkedin.com/in/jesus-carlos-garcia-491890151</a></p>
             <p>DNI: 32.934.425 | CUIL: 20-32934425-9</p>
         </header>
 
         <section class="section" id="perfil">
-            <h2><i class="fas fa-user"></i> Perfil Profesional</h2>
+            <h2><i class="fas fa-user-tie"></i> Perfil Profesional</h2>
             <p>Supervisor Eléctrico-Instrumental con sólida experiencia en mantenimiento industrial, integración de sistemas automatizados y validación visual de obra. Especialista en instrumentación, trazabilidad técnica y alineación con normativas ISO. Lidera relevamientos de campo, coordinación con contratistas y documentación técnica de proyectos. Proactivo, meticuloso y orientado a la mejora continua. Disponibilidad inmediata para roles operativos y técnicos.</p>
         </section>
 
@@ -214,7 +250,7 @@
         </section>
 
         <section class="section" id="habilidades">
-            <h2><i class="fas fa-tools"></i> Habilidades</h2>
+            <h2><i class="fas fa-star"></i> Habilidades</h2>
             <div class="skills">
                 <span class="skill">Instrumentación Industrial</span>
                 <span class="skill">Programación de PLC (Siemens S7-1500)</span>
@@ -230,7 +266,6 @@
         <section class="section contact" id="contacto">
             <h2><i class="fas fa-address-book"></i> Contacto</h2>
             <p>Referencias disponibles bajo solicitud.</p>
-            <p><a href="assets/docs/cv-jesus-garcia.pdf" download><i class="fas fa-download"></i> Descargar CV en PDF</a></p>
         </section>
     </div>
 
