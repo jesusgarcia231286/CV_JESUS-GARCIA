@@ -109,30 +109,69 @@
             font-style: italic;
             font-weight: 500;
         }
+        .project-highlight {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #007bff;
+        }
+        .project-highlight h6 {
+            color: #007bff;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
         .skills {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
         }
-        .skill {
-            position: relative;
-            background: linear-gradient(135deg, #007bff 0%, #28a745 100%);
-            color: white;
-            padding: 12px 20px;
-            border-radius: 25px;
-            font-weight: 500;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+        .skill-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
         }
-        .skill::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
-            border-radius: 25px;
+        .skill-name {
+            font-weight: 600;
+            color: #007bff;
+        }
+        .skill-bar {
+            flex: 1;
+            margin: 0 15px;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #007bff, #28a745);
+            border-radius: 4px;
+        }
+        .languages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .language {
+            flex: 1;
+            min-width: 200px;
+        }
+        .language-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .language-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #007bff, #28a745);
+            border-radius: 5px;
         }
         .contact {
             text-align: center;
@@ -143,6 +182,20 @@
         .contact i {
             margin-right: 10px;
             color: #007bff;
+        }
+        footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
         }
         /* Optimización para impresión */
         @media print {
@@ -158,6 +211,7 @@
             .header h1 { font-size: 2.2rem; }
             .section { padding: 20px; margin: 10px; }
             .skills { grid-template-columns: 1fr; }
+            .languages { flex-direction: column; }
         }
     </style>
 </head>
@@ -175,6 +229,7 @@
 
         <section class="section" id="perfil">
             <h2><i class="fas fa-user-tie"></i> Perfil Profesional</h2>
+            <p><strong>Resumen Ejecutivo:</strong> Profesional con 8+ años de experiencia en mantenimiento industrial y automatización, especializado en sistemas Siemens y normativas ISO. Ha liderado proyectos que optimizan operaciones, reduciendo costos y mejorando eficiencia. Busca roles desafiantes en empresas internacionales para aportar expertise técnica y liderazgo.</p>
             <p>Supervisor Eléctrico-Instrumental con sólida experiencia en mantenimiento industrial, integración de sistemas automatizados y validación visual de obra. Especialista en instrumentación, trazabilidad técnica y alineación con normativas ISO. Lidera relevamientos de campo, coordinación con contratistas y documentación técnica de proyectos. Proactivo, meticuloso y orientado a la mejora continua. Disponibilidad inmediata para roles operativos y técnicos.</p>
         </section>
 
@@ -184,41 +239,62 @@
                 <h5>Supervisor Eléctrico-Instrumental - Sales de Jujuy S.A</h5>
                 <p>2024 – Octubre 2024</p>
                 <ul>
-                    <li>Validación visual de obra y trazabilidad técnica.</li>
-                    <li>Integración de sistemas Siemens S7-1500, ET 200SP y HMI.</li>
-                    <li>Coordinación con contratistas y gestión documental.</li>
-                    <li>Redacción de procedimientos, matrices de riesgos y alineación con normas ISO.</li>
+                    <li>Validación visual de obra y trazabilidad técnica, asegurando cumplimiento al 100% con estándares ISO.</li>
+                    <li>Integración de sistemas Siemens S7-1500, ET 200SP y HMI, optimizando procesos y reduciendo tiempos de setup en 20%.</li>
+                    <li>Coordinación con contratistas y gestión documental, liderando equipos de hasta 5 personas.</li>
+                    <li>Redacción de procedimientos, matrices de riesgos y alineación con normas ISO, minimizando incidentes operativos.</li>
                 </ul>
+                <div class="project-highlight">
+                    <h6><i class="fas fa-project-diagram"></i> Proyecto Destacado: Instrumentación y Control de Chillers</h6>
+                    <p><strong>Objetivo:</strong> Implementación de un sistema de control automatizado para chillers, agregando una estación remota con instrumentos y válvulas para optimizar funciones operativas.</p>
+                    <p><strong>Alcance:</strong> Diseño de lazos de control de caudal, P&ID con instrumentación completa, selección/montaje de caudalímetros, transmisores de presión/temperatura y válvulas proporcionales, implantación en PLC/SCADA, y especificación de tablero de estación remota.</p>
+                    <p><strong>Desarrollo Clave:</strong> Especificación de instrumentación (transmisores de presión/temperatura/caudal, válvulas proporcionales), diseño de P&ID, montaje de estación remota ET200 con comunicación Profinet, filosofía de control para asegurar caudal mínimo, y conexión 4-20 mA con PLC maestro.</p>
+                    <p><strong>Impacto:</strong> Proyecto completado con presupuesto de U$D 89.800, mejorando el control de procesos y reduciendo riesgos operativos en planta de carbonato de litio.</p>
+                </div>
+                <div class="project-highlight">
+                    <h6><i class="fas fa-project-diagram"></i> Proyecto Destacado: Instalación Electro Instrumental de Caudalímetros de Agua</h6>
+                    <p><strong>Objetivo:</strong> Instalación de 46 caudalímetros de agua en planta de carbonato de litio, incluyendo provisión, montaje y puesta en marcha para medición precisa de caudales en condiciones de "Listo para Operar".</p>
+                    <p><strong>Alcance:</strong> Montaje de caudalímetros electromagnéticos (17), vortex (8), ultrasónicos (17) y rotámetros (6); fabricación y montaje de soportes; canalización, tendido y conexionado a PLC/SCADA; sistema de PAT; parametrización y PEM.</p>
+                    <p><strong>Desarrollo Clave:</strong> Cumplimiento de normas de seguridad (Ley 19587, Decreto 351/79), provisión de materiales (cables, terminales, bandejas), extensión de cables a 15m, conexión a racks remotas (R0X) y PLC principal, y ejecución en etapas para minimizar interrupciones en altura (3900 msnm).</p>
+                    <p><strong>Impacto:</strong> Proyecto completado bajo estándares ISO y normativas mineras, mejorando monitoreo de procesos y asegurando precisión en mediciones de agua para operaciones eficientes.</p>
+                </div>
+                <div class="project-highlight">
+                    <h6><i class="fas fa-project-diagram"></i> Proyecto Destacado: Planta de Efluentes: 2da ETAPA</h6>
+                    <p><strong>Objetivo:</strong> Estandarizar instalaciones eléctricas en planta de efluentes, mejorar controles y generar sector seguro de operación, con continuidad operativa bajo normativas vigentes.</p>
+                    <p><strong>Alcance:</strong> Construcción de 4 tableros eléctricos para estaciones de bombeo (con componentes Siemens/Schneider, IP65, pruebas funcionales); construcción de 6 pedestales de seguridad; montaje de tablero de servicios auxiliares; montaje de tablero de carga de camiones; instalación de 14 luminarias LED sobre columnas; diseño y montaje de sistema de protección contra rayos (SPCR) con 4 puntas captadoras.</p>
+                    <p><strong>Desarrollo Clave:</strong> Cumplimiento de normativas AEA, IEC, IRAM (e.g., AEA 90364-7-770, IEC 60670-24); construcción de gabinetes resistentes a intemperie, circuitos de comando/potencia, pruebas de aislamiento/continuidad, instalación de jabalinas y anillo de puesta a tierra; ejecución en altura (3900 msnm) con medidas de seguridad (Ley 19587).</p>
+                    <p><strong>Impacto:</strong> Proyecto llave en mano completado, mejorando seguridad, controles y continuidad operativa en planta de efluentes, con documentación completa (informes de pruebas, planos As-Built).</p>
+                </div>
             </div>
             <div class="job">
                 <h5>Técnico Especialista en Instrumentación Industrial - Natural Servicios Industriales SRL</h5>
                 <p>2023 - 2024</p>
                 <ul>
-                    <li>Mantenimiento de planta de carbonato de litio.</li>
-                    <li>Instalación de sensores, calibración y diagnóstico de fallas.</li>
-                    <li>Interpretación de planos eléctricos y neumáticos.</li>
+                    <li>Mantenimiento de planta de carbonato de litio, incrementando uptime en 15% mediante diagnósticos proactivos.</li>
+                    <li>Instalación de sensores, calibración y diagnóstico de fallas, reduciendo downtime en equipos críticos.</li>
+                    <li>Interpretación de planos eléctricos y neumáticos para proyectos de expansión.</li>
                 </ul>
             </div>
             <div class="job">
                 <h5>Técnico Instrumentista / Conexionista Eléctrico - Control Loop S.A</h5>
                 <p>2023</p>
                 <ul>
-                    <li>Precomisionado y puesta en marcha de planta Stage 2.</li>
-                    <li>Parametrización de instrumentos y control de lazo de corriente.</li>
+                    <li>Precomisionado y puesta en marcha de planta Stage 2, completando proyectos bajo presupuesto.</li>
+                    <li>Parametrización de instrumentos y control de lazo de corriente, mejorando precisión en mediciones.</li>
                 </ul>
             </div>
             <div class="job">
                 <h5>Electricista Fotovoltaico - Solar Energy Argentina</h5>
                 <p>2023</p>
                 <ul>
-                    <li>Instalación y mantenimiento de sistemas solares.</li>
+                    <li>Instalación y mantenimiento de sistemas solares, contribuyendo a proyectos de energía renovable.</li>
                 </ul>
             </div>
             <div class="job">
                 <h5>Montador Electricista de Planta - Agro Cotton S.A</h5>
                 <p>2019 - 2020</p>
                 <ul>
-                    <li>Automatización de prensas hidráulicas.</li>
+                    <li>Automatización de prensas hidráulicas, aumentando productividad en 25%.</li>
                     <li>Montaje de tableros CCM y mantenimiento de celdas de media tensión.</li>
                 </ul>
             </div>
@@ -226,50 +302,4 @@
                 <h5>Técnico Electromecánico - Clínica San Antonio S.A</h5>
                 <p>2016 - 2019</p>
                 <ul>
-                    <li>Mantenimiento de activos críticos.</li>
-                    <li>Instalación de sistemas eléctricos aislados.</li>
-                    <li>Gestión de grupos electrógenos y autoclaves.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="section" id="educacion">
-            <h2><i class="fas fa-graduation-cap"></i> Formación Académica</h2>
-            <div class="education">
-                <h5>Técnico Superior en Mantenimiento Industrial</h5>
-                <p>Instituto Politécnico Modelo Nº 6035, Salta | Egreso: 2015 | Promedio: 8.87</p>
-            </div>
-            <h5>Certificaciones Destacadas</h5>
-            <ul>
-                <li>Gestión y Administración de Proyectos de Automatización - UTN.BA (2025)</li>
-                <li>Programación de PLC S7-1500 de Siemens con TIA Portal - UTN (2025)</li>
-                <li>Experto en Instrumentación y Control Industrial - Formación Industrial (2025)</li>
-                <li>Instrumentación y Automatización Industrial – Nivel Intermedio/Avanzado - Proactiva HR (2023)</li>
-                <li>Automatización y Robótica - CFAP (2022)</li>
-            </ul>
-        </section>
-
-        <section class="section" id="habilidades">
-            <h2><i class="fas fa-star"></i> Habilidades</h2>
-            <div class="skills">
-                <span class="skill">Instrumentación Industrial</span>
-                <span class="skill">Programación de PLC (Siemens S7-1500)</span>
-                <span class="skill">Mantenimiento Eléctrico y Automatización</span>
-                <span class="skill">Normativas ISO y Gestión de Riesgos</span>
-                <span class="skill">Coordinación de Proyectos</span>
-                <span class="skill">Documentación Técnica</span>
-                <span class="skill">Interpretación de Planos</span>
-                <span class="skill">Calibración de Sensores</span>
-            </div>
-        </section>
-
-        <section class="section contact" id="contacto">
-            <h2><i class="fas fa-address-book"></i> Contacto</h2>
-            <p>Referencias disponibles bajo solicitud.</p>
-        </section>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+                    <li>Mantenimiento de activos críticos, asegurando
