@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transelevador de Congelado – Arquitectura de Comunicación y Conexionado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #1a1a2e;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .diagram-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            background: #0f0f23;
+            border: 2px solid #2a2a4a;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Title Block - Industrial Style */
+        .title-block {
+            background: linear-gradient(135deg, #0d1b3e 0%, #1a2a5e 100%);
+            border-bottom: 3px solid #3a7bd5;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title-block-left h1 {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+
+        .title-block-left h1 span {
+            display: block;
+            font-size: 1rem;
+            font-weight: 400;
+            color: #8ab4f8;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .title-block-right {
+            text-align: right;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem;
+            color: #8ab4f8;
+            line-height: 1.8;
+        }
+
+        .title-block-right .doc-label {
+            color: #5a6a8a;
+            font-weight: 400;
+        }
+
+        .title-block-right .doc-value {
+            color: #c0d0f0;
+            font-weight: 500;
+        }
+
+        /* SVG Container */
+        .svg-container {
+            padding: 30px;
+            background: #0a0a1a;
+            position: relative;
+        }
+
+        .svg-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Legend Section */
+        .legend-section {
+            background: linear-gradient(135deg, #0d1b3e 0%, #111833 100%);
+            border-top: 2px solid #2a2a4a;
+            padding: 20px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .legend-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .legend-group h3 {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #8ab4f8;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #2a3a5a;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            font-size: 0.82rem;
+            color: #c0d0e0;
+        }
+
+        .legend-color-box {
+            width: 28px;
+            height: 16px;
+            border-radius: 3px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .legend-arrow {
+            width: 40px;
+            height: 16px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .legend-arrow svg {
+            width: 40px;
+            height: 16px;
+        }
+
+        /* Footer */
+        .diagram-footer {
+            background: #0d1b3e;
+            border-top: 1px solid #2a2a4a;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.7rem;
+            color: #5a6a8a;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .diagram-wrapper {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                max-width: 100%;
+            }
+            .title-block {
+                background: #1a2a5e !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .svg-container {
+                background: #f8f9fa !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .title-block {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .title-block-right {
+                text-align: center;
+            }
+            .legend-section {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .svg-container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="diagram-wrapper">
+    <!-- Title Block -->
+    <div class="title-block">
+        <div class="title-block-left">
+            <h1>
+                Transelevador de Congelado
+                <span>Arquitectura de Comunicación y Conexionado</span>
+            </h1>
+        </div>
+        <div class="title-block-right">
+            <div><span class="doc-label">Protocolo: </span><span class="doc-value">Modbus TCP / Ethernet</span></div>
+            <div><span class="doc-label">Red: </span><span class="doc-value">192.168.10.0/24</span></div>
+            <div><span class="doc-label">Puerto: </span><span class="doc-value">502 (Modbus TCP)</span></div>
+            <div><span class="doc-label">Rev: </span><span class="doc-value">1.0</span></div>
+        </div>
+    </div>
+
+    <!-- SVG Diagram -->
+    <div class="svg-container">
+        <svg viewBox="0 0 1340 820" xmlns="http://www.w3.org/2000/svg" font-family="'Roboto', sans-serif">
+            <defs>
+                <!-- Arrowhead markers -->
+                <marker id="arrow-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#e53935" />
+                </marker>
+                <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#42a5f5" />
+                </marker>
+                <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#66bb6a" />
+                </marker>
+
+                <!-- Glow filters -->
+                <filter id="glow-blue" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feFlood flood-color="#3a7bd5" flood-opacity="0.3" />
+                    <feComposite in2="blur" operator="in" />
+                    <feMerge>
+                        <feMergeNode />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+                <filter id="glow-red" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feFlood flood-color="#e53935" flood-opacity="0.3" />
+                    <feComposite in2="blur" operator="in" />
+                    <feMerge>
+                        <feMergeNode />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+                <filter id="glow-green" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feFlood flood-color="#66bb6a" flood-opacity="0.3" />
+                    <feComposite in2="blur" operator="in" />
+                    <feMerge>
+                        <feMergeNode />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+
+                <!-- Drop shadow -->
+                <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+                    <feDropShadow dx="2" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.4" />
+                </filter>
+
+                <!-- Grid pattern -->
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1a3a" stroke-width="0.5" />
+                </pattern>
+
+                <!-- Ethernet cable pattern -->
+                <pattern id="cable-pattern" patternUnits="userSpaceOnUse" width="12" height="4">
+                    <rect width="12" height="4" fill="none"/>
+                    <line x1="0" y1="2" x2="6" y2="2" stroke="#66bb6a" stroke-width="2" stroke-dasharray="3,3"/>
+                </pattern>
+            </defs>
+
+            <!-- Background grid -->
+            <rect width="1340" height="820" fill="#0a0a1a" />
+            <rect width="1340" height="820" fill="url(#grid)" />
+
+            <!-- ============================================ -->
+            <!-- SECTION LABELS -->
+            <!-- ============================================ -->
+
+            <!-- Siemens Zone Label -->
+            <rect x="30" y="25" width="520" height="340" rx="8" fill="none" stroke="#1e3a6e" stroke-width="1.5" stroke-dasharray="8,4" opacity="0.5"/>
+            <text x="50" y="50" font-family="'Roboto Condensed', sans-serif" font-size="11" fill="#3a6aaa" font-weight="700" letter-spacing="2" text-transform="uppercase">ZONA SIEMENS — CONTROL Y SUPERVISIÓN</text>
+
+            <!-- SEW Zone Label -->
+            <rect x="30" y="490" width="1280" height="310" rx="8" fill="none" stroke="#5a2020" stroke-width="1.5" stroke-dasharray="8,4" opacity="0.5"/>
+            <text x="50" y="515" font-family="'Roboto Condensed', sans-serif" font-size="11" fill="#aa4444" font-weight="700" letter-spacing="2">ZONA SEW EURODRIVE — ACCIONAMIENTOS</text>
+
+            <!-- Network Zone Label -->
+            <rect x="30" y="385" width="1280" height="90" rx="8" fill="none" stroke="#2a5a2a" stroke-width="1.5" stroke-dasharray="8,4" opacity="0.5"/>
+            <text x="50" y="405" font-family="'Roboto Condensed', sans-serif" font-size="11" fill="#4a8a4a" font-weight="700" letter-spacing="2">RED ETHERNET INDUSTRIAL — MODBUS TCP</text>
+
+            <!-- ============================================ -->
+            <!-- PLC SIEMENS S7-1215C -->
+            <!-- ============================================ -->
+            <g filter="url(#shadow)" transform="translate(80, 100)">
+                <!-- PLC Body -->
+                <rect x="0" y="0" width="260" height="180" rx="6" fill="#0d2240" stroke="#3a7bd5" stroke-width="2.5"/>
+                <!-- PLC Header bar -->
+                <rect x="0" y="0" width="260" height="36" rx="6" fill="#1a3a6e"/>
+                <rect x="0" y="30" width="260" height="6" fill="#1a3a6e"/>
+                <!-- Status LEDs -->
+                <circle cx="20" cy="18" r="5" fill="#4caf50" opacity="0.9"/>
+                <circle cx="36" cy="18" r="5" fill="#4caf50" opacity="0.6"/>
+                <circle cx="52" cy="18" r="5" fill="#ff9800" opacity="0.4"/>
+                <!-- PLC Icon -->
+                <text x="130" y="22" font-family="'Roboto Condensed', sans-serif" font-size="13" fill="#8ab4f8" font-weight="700" text-anchor="middle" letter-spacing="1">PLC — MAESTRO MODBUS TCP</text>
+
+                <!-- PLC Details -->
+                <text x="130" y="62" font-family="'Roboto Condensed', sans-serif" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">SIEMENS</text>
+                <text x="130" y="84" font-family="'Roboto Mono', monospace" font-size="13" fill="#8ab4f8" text-anchor="middle" font-weight="500">S7-1215C Safety CPU</text>
+                <text x="130" y="104" font-family="'Roboto Mono', monospace" font-size="11" fill="#6a8ab8" text-anchor="middle">CPU 1215C DC/DC/DC</text>
+
+                <!-- Separator -->
+                <line x1="20" y1="115" x2="240" y2="115" stroke="#2a4a7a" stroke-width="1"/>
+
+                <!-- IP and Firmware -->
+                <rect x="50" y="124" width="160" height="22" rx="4" fill="#0a1a30" stroke="#3a7bd5" stroke-width="1"/>
+                <text x="130" y="139" font-family="'Roboto Mono', monospace" font-size="12" fill="#66bb6a" text-anchor="middle" font-weight="700">IP: 192.168.10.5</text>
+
+                <text x="130" y="165" font-family="'Roboto Mono', monospace" font-size="10" fill="#5a7a9a" text-anchor="middle">Firmware: V4.5 | Rol: Maestro</text>
+
+                <!-- Ethernet port indicators -->
+                <rect x="95" y="172" width="12" height="8" rx="1" fill="#3a7bd5" opacity="0.8"/>
+                <rect x="113" y="172" width="12" height="8" rx="1" fill="#3a7bd5" opacity="0.8"/>
+                <rect x="131" y="172" width="12" height="8" rx="1" fill="#66bb6a" opacity="0.8"/>
+                <rect x="149" y="172" width="12" height="8" rx="1" fill="#66bb6a" opacity="0.8"/>
+            </g>
+
+            <!-- ============================================ -->
+            <!-- HMI SIEMENS DOP11C -->
+            <!-- ============================================ -->
+            <g filter="url(#shadow)" transform="translate(420, 110)">
+                <!-- HMI Body -->
+                <rect x="0" y="0" width="200" height="160" rx="6" fill="#0d2240" stroke="#3a7bd5" stroke-width="2.5"/>
+                <!-- HMI Header -->
+                <rect x="0" y="0" width="200" height="32" rx="6" fill="#1a3a6e"/>
+                <rect x="0" y="26" width="200" height="6" fill="#1a3a6e"/>
+                <text x="100" y="21" font-family="'Roboto Condensed', sans-serif" font-size="12" fill="#8ab4f8" font-weight="700" text-anchor="middle" letter-spacing="1">HMI — SUPERVISIÓN</text>
+
+                <!-- Screen representation -->
+                <rect x="25" y="42" width="150" height="60" rx="4" fill="#0a1a30" stroke="#2a4a7a" stroke-width="1"/>
+                <!-- Screen content simulation -->
+                <rect x="32" y="50" width="60" height="8" rx="2" fill="#3a7bd5" opacity="0.4"/>
+                <rect x="32" y="62" width="90" height="6" rx="2" fill="#3a7bd5" opacity="0.25"/>
+                <rect x="32" y="72" width="45" height="6" rx="2" fill="#66bb6a" opacity="0.3"/>
+                <rect x="82" y="72" width="45" height="6" rx="2" fill="#e53935" opacity="0.3"/>
+                <rect x="32" y="82" width="130" height="12" rx="2" fill="#1a3a6e" opacity="0.5"/>
+
+                <!-- HMI Details -->
+                <text x="100" y="120" font-family="'Roboto Condensed', sans-serif" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">SIEMENS DOP11C</text>
+                <text x="100" y="137" font-family="'Roboto Mono', monospace" font-size="10" fill="#6a8ab8" text-anchor="middle">Modelo: DOP11C-51</text>
+                <text x="100" y="152" font-family="'Roboto Mono', monospace" font-size="10" fill="#5a7a9a" text-anchor="middle">Firmware: 4.99</text>
+            </g>
+
+            <!-- ============================================ -->
+            <!-- CONNECTION: PLC ↔ HMI (Direct) -->
+            <!-- ============================================ -->
+            <line x1="340" y1="200" x2="420" y2="200" stroke="#3a7bd5" stroke-width="3" stroke-dasharray="8,4" filter="url(#glow-blue)"/>
+            <text x="380" y="192" font-family="'Roboto Mono', monospace" font-size="9" fill="#5a8aba" text-anchor="middle">Directo</text>
+            <!-- Small connector dots -->
+            <circle cx="340" cy="200" r="4" fill="#3a7bd5"/>
+            <circle cx="420" cy="200" r="4" fill="#3a7bd5"/>
+
+            <!-- ============================================ -->
+            <!-- SWITCH SCALANCE X208 -->
+            <!-- ============================================ -->
+            <g filter="url(#shadow)" transform="translate(530, 400)">
+                <!-- Switch Body -->
+                <rect x="0" y="0" width="280" height="60" rx="6" fill="#0a2a0a" stroke="#66bb6a" stroke-width="2.5"/>
+                <!-- Switch Header -->
+                <rect x="0" y="0" width="280" height="24" rx="6" fill="#1a4a1a"/>
+                <rect x="0" y="18" width="280" height="6" fill="#1a4a1a"/>
+                <text x="140" y="17" font-family="'Roboto Condensed', sans-serif" font-size="11" fill="#a5d6a7" font-weight="700" text-anchor="middle" letter-spacing="1">SWITCH INDUSTRIAL ETHERNET</text>
+
+                <!-- Port indicators -->
+                <g transform="translate(15, 30)">
+                    <rect x="0" y="0" width="14" height="10" rx="2" fill="#66bb6a" opacity="0.9"/>
+                    <rect x="20" y="0" width="14" height="10" rx="2" fill="#66bb6a" opacity="0.9"/>
+                    <rect x="40" y="0" width="14" height="10" rx="2" fill="#66bb6a" opacity="0.9"/>
+                    <rect x="60" y="0" width="14" height="10" rx="2" fill="#66bb6a" opacity="0.9"/>
+                    <rect x="80" y="0" width="14" height="10" rx="2" fill="#66bb6a" opacity="0.9"/>
+                    <rect x="100" y="0" width="14" height="10" rx="2" fill="#66bb6a" opacity="0.7"/>
+                    <rect x="120" y="0" width="14" height="10" rx="2" fill="#66bb6a" opacity="0.4"/>
+                    <rect x="140" y="0" width="14" height="10" rx="2" fill="#66bb6a" opacity="0.4"/>
+                </g>
+
+                <!-- Switch Details -->
+                <text x="220" y="38" font-family="'Roboto Condensed', sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">SCALANCE X208</text>
+                <text x="220" y="52" font-family="'Roboto Mono', monospace" font-size="9" fill="#6aaa6a" text-anchor="middle">8 puertos | 10/100 Mbps</text>
+            </g>
+
+            <!-- ============================================ -->
+            <!-- CONNECTION: PLC → Switch (Ethernet) -->
+            <!-- ============================================ -->
+            <!-- Main trunk line from PLC down to switch -->
+            <line x1="210" y1="280" x2="210" y2="430" stroke="#66bb6a" stroke-width="3" filter="url(#glow-green)"/>
+            <line x1="210" y1="430" x2="530" y2="430" stroke="#66bb6a" stroke-width="3" filter="url(#glow-green)"/>
+            <!-- Connector dots -->
+            <circle cx="210" cy="280" r="4" fill="#66bb6a"/>
+            <circle cx="530" cy="430" r="4" fill="#66bb6a"/>
+            <!-- Label on trunk -->
+            <rect x="240" y="340" width="180" height="22" rx="4" fill="#0a1a0a" stroke="#3a6a3a" stroke-width="1" opacity="0.9"/>
+            <text x="330" y="355" font-family="'Roboto Mono', monospace" font-size="10" fill="#66bb6a" text-anchor="middle" font-weight="500">Ethernet — Modbus TCP</text>
+            <text x="330" y="370" font-family="'Roboto Mono', monospace" font-size="9" fill="#4a8a4a" text-anchor="middle">Puerto 502</text>
+
+            <!-- ============================================ -->
+            <!-- SEW DRIVE 1: transC_X -->
+            <!-- ============================================ -->
+            <g filter="url(#shadow)" transform="translate(50, 550)">
+                <rect x="0" y="0" width="260" height="200" rx="6" fill="#2a0a0a" stroke="#e53935" stroke-width="2.5"/>
+                <!-- Drive Header -->
+                <rect x="0" y="0" width="260" height="32" rx="6" fill="#4a1515"/>
+                <rect x="0" y="26" width="260" height="6" fill="#4a1515"/>
+                <!-- Status LED -->
+                <circle cx="18" cy="16" r="5" fill="#4caf50" opacity="0.8"/>
+                <circle cx="34" cy="16" r="5" fill="#ff9800" opacity="0.5"/>
+                <text x="140" y="20" font-family="'Roboto Condensed', sans-serif" font-size="11" fill="#ef9a9a" font-weight="700" text-anchor="middle" letter-spacing="1">DRIVE SEW — EJE X</text>
+
+                <!-- Drive icon representation -->
+                <rect x="15" y="42" width="230" height="3" rx="1" fill="#e53935" opacity="0.3"/>
+
+                <!-- Drive Details -->
+                <text x="130" y="68" font-family="'Roboto Condensed', sans-serif" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">SEW MOVIDRIVE B</text>
+                <text x="130" y="88" font-family="'Roboto Condensed', sans-serif" font-size="14" fill="#ef9a9a" font-weight="700" text-anchor="middle">transC_X</text>
+
+                <!-- Separator -->
+                <line x1="20" y1="98" x2="240" y2="98" stroke="#5a2020" stroke-width="1"/>
+
+                <!-- Model -->
+                <text x="130" y="118" font-family="'Roboto Mono', monospace" font-size="12" fill="#e0e0e0" text-anchor="middle" font-weight="500">MDX61B0450-503</text>
+
+                <!-- IP Box -->
+                <rect x="50" y="128" width="160" height="22" rx="4" fill="#1a0a0a" stroke="#e53935" stroke-width="1"/>
+                <text x="130" y="143" font-family="'Roboto Mono', monospace" font-size="12" fill="#66bb6a" text-anchor="middle" font-weight="700">IP: 192.168.10.101</text>
+
+                <!-- Firmware -->
+                <text x="130" y="168" font-family="'Roboto Mono', monospace" font-size="10" fill="#8a6a6a" text-anchor="middle">Firmware: 6.18</text>
+
+                <!-- Power rating -->
+                <rect x="75" y="176" width="110" height="16" rx="3" fill="#3a1515" stroke="#5a2020" stroke-width="0.5"/>
+                <text x="130" y="188" font-family="'Roboto Mono', monospace" font-size="9" fill="#aa6a6a" text-anchor="middle">45 kW | 503</text>
+
+                <!-- Ethernet port -->
+                <rect x="115" y="-4" width="30" height="8" rx="2" fill="#66bb6a" opacity="0.8"/>
+            </g>
+
+            <!-- ============================================ -->
+            <!-- SEW DRIVE 2: transC_Y -->
+            <!-- ============================================ -->
+            <g filter="url(#shadow)" transform="translate(370, 550)">
+                <rect x="0" y="0" width="260" height="200" rx="6" fill="#2a0a0a" stroke="#e53935" stroke-width="2.5"/>
+                <rect x="0" y="0" width="260" height="32" rx="6" fill="#4a1515"/>
+                <rect x="0" y="26" width="260" height="6" fill="#4a1515"/>
+                <circle cx="18" cy="16" r="5" fill="#4caf50" opacity="0.8"/>
+                <circle cx="34" cy="16" r="5" fill="#ff9800" opacity="0.5"/>
+                <text x="140" y="20" font-family="'Roboto Condensed', sans-serif" font-size="11" fill="#ef9a9a" font-weight="700" text-anchor="middle" letter-spacing="1">DRIVE SEW — EJE Y</text>
+
+                <rect x="15" y="42" width="230" height="3" rx="1" fill="#e53935" opacity="0.3"/>
+
+                <text x="130" y="68" font-family="'Roboto Condensed', sans-serif" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">SEW MOVIDRIVE B</text>
+                <text x="130" y="88" font-family="'Roboto Condensed', sans-serif" font-size="14" fill="#ef9a9a" font-weight="700" text-anchor="middle">transC_Y</text>
+
+                <line x1="20" y1="98" x2="240" y2="98" stroke="#5a2020" stroke-width="1"/>
+
+                <text x="130" y="118" font-family="'Roboto Mono', monospace" font-size="12" fill="#e0e0e0" text-anchor="middle" font-weight="500">MDX61B0300-503</text>
+
+                <rect x="50" y="128" width="160" height="22" rx="4" fill="#1a0a0a" stroke="#e53935" stroke-width="1"/>
+                <text x="130" y="143" font-family="'Roboto Mono', monospace" font-size="12" fill="#66bb6a" text-anchor="middle" font-weight="700">IP: 192.168.10.102</text>
+
+                <text x="130" y="168" font-family="'Roboto Mono', monospace" font-size="10" fill="#8a6a6a" text-anchor="middle">Firmware: 6.18</text>
+
+                <rect x="75" y="176" width="110" height="16" rx="3" fill="#3a1515" stroke="#5a2020" stroke-width="0.5"/>
+                <text x="130" y="188" font-family="'Roboto Mono', monospace" font-size="9" fill="#aa6a6a" text-anchor="middle">30 kW | 503</text>
+
+                <rect x="115" y="-4" width="30" height="8" rx="2" fill="#66bb6a" opacity="0.8"/>
+            </g>
+
+            <!-- ============================================ -->
+            <!-- SEW DRIVE 3: transC_Z1 -->
+            <!-- ============================================ -->
+            <g filter="url(#shadow)" transform="translate(690, 550)">
+                <rect x="0" y="0" width="260" height="200" rx="6" fill="#2a0a0a" stroke="#e53935" stroke-width="2.5"/>
+                <rect x="0" y="0" width="260" height="32" rx="6" fill="#4a1515"/>
+                <rect x="0" y="26" width="260" height="6" fill="#4a1515"/>
+                <circle cx="18" cy="16" r="5" fill="#4caf50" opacity="0.8"/>
+                <circle cx="34" cy="16" r="5" fill="#ff9800" opacity="0.5"/>
+                <text x="140" y="20" font-family="'Roboto Condensed', sans-serif" font-size="11" fill="#ef9a9a" font-weight="700" text-anchor="middle" letter-spacing="1">DRIVE SEW — EJE Z1</text>
+
+                <rect x="15" y="42" width="230" height="3" rx="1" fill="#e53935" opacity="0.3"/>
+
+                <text x="130" y="68" font-family="'Roboto Condensed', sans-serif" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">SEW MOVIDRIVE B</text>
+                <text x="130" y="88" font-family="'Roboto Condensed', sans-serif" font-size="14" fill="#ef9a9a" font-weight="700" text-anchor="middle">transC_Z1</text>
+
+                <line x1="20" y1="98" x2="240" y2="98" stroke="#5a2020" stroke-width="1"/>
+
+                <text x="130" y="118" font-family="'Roboto Mono', monospace" font-size="12" fill="#e0e0e0" text-anchor="middle" font-weight="500">MDX61B0040-5A3</text>
+
+                <rect x="50" y="128" width="160" height="22" rx="4" fill="#1a0a0a" stroke="#e53935" stroke-width="1"/>
+                <text x="130" y="143" font-family="'Roboto Mono', monospace" font-size="12" fill="#66bb6a" text-anchor="middle" font-weight="700">IP: 192.168.10.103</text>
+
+                <text x="130" y="168" font-family="'Roboto Mono', monospace" font-size="10" fill="#8a6a6a" text-anchor="middle">Firmware: 6.18</text>
+
+                <rect x="75" y="176" width="110" height="16" rx="3" fill="#3a1515" stroke="#5a2020" stroke-width="0.5"/>
+                <text x="130" y="188" font-family="'Roboto Mono', monospace" font-size="9" fill="#aa6a6a" text-anchor="middle">4 kW | 5A3</text>
+
+                <rect x="115" y="-4" width="30" height="8" rx="2" fill="#66bb6a" opacity="0.8"/>
+            </g>
+
+            <!-- ============================================ -->
+            <!-- SEW DRIVE 4: transC_Z2 -->
+            <!-- ============================================ -->
+            <g filter="url(#shadow)" transform="translate(1010, 550)">
+                <rect x="0" y="0" width="260" height="200" rx="6" fill="#2a0a0a" stroke="#e53935" stroke-width="2.5"/>
+                <rect x="0" y="0" width="260" height="32" rx="6" fill="#4a1515"/>
+                <rect x="0" y="26" width="260" height="6" fill="#4a1515"/>
+                <circle cx="18" cy="16" r="5" fill="#4caf50" opacity="0.8"/>
+                <circle cx="34" cy="16" r="5" fill="#ff9800" opacity="0.5"/>
+                <text x="140" y="20" font-family="'Roboto Condensed', sans-serif" font-size="11" fill="#ef9a9a" font-weight="700" text-anchor="middle" letter-spacing="1">DRIVE SEW — EJE Z2</text>
+
+                <rect x="15" y="42" width="230" height="3" rx="1" fill="#e53935" opacity="0.3"/>
+
+                <text x="130" y="68" font-family="'Roboto Condensed', sans-serif" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">SEW MOVIDRIVE B</text>
+                <text x="130" y="88" font-family="'Roboto Condensed', sans-serif" font-size="14" fill="#ef9a9a" font-weight="700" text-anchor="middle">transC_Z2</text>
+
+                <line x1="20" y1="98" x2="240" y2="98" stroke="#5a2020" stroke-width="1"/>
+
+                <text x="130" y="118" font-family="'Roboto Mono', monospace" font-size="12" fill="#e0e0e0" text-anchor="middle" font-weight="500">MDX61B0040-5A3</text>
+
+                <rect x="50" y="128" width="160" height="22" rx="4" fill="#1a0a0a" stroke="#e53935" stroke-width="1"/>
+                <text x="130" y="143" font-family="'Roboto Mono', monospace" font-size="12" fill="#66bb6a" text-anchor="middle" font-weight="700">IP: 192.168.10.104</text>
+
+                <text x="130" y="168" font-family="'Roboto Mono', monospace" font-size="10" fill="#8a6a6a" text-anchor="middle">Firmware: 6.18</text>
+
+                <rect x="75" y="176" width="110" height="16" rx="3" fill="#3a1515" stroke="#5a2020" stroke-width="0.5"/>
+                <text x="130" y="188" font-family="'Roboto Mono', monospace" font-size="9" fill="#aa6a6a" text-anchor="middle">4 kW | 5A3</text>
+
+                <rect x="115" y="-4" width="30" height="8" rx="2" fill="#66bb6a" opacity="0.8"/>
+            </g>
+
+            <!-- ============================================ -->
+            <!-- CONNECTIONS: Switch → Drives (Ethernet) -->
+            <!-- ============================================ -->
+
+            <!-- Vertical trunk from switch down -->
+            <line x1="670" y1="460" x2="670" y2="500" stroke="#66bb6a" stroke-width="3" filter="url(#glow-green)"/>
+
+            <!-- Horizontal bus bar -->
+            <line x1="180" y1="500" x2="1140" y2="500" stroke="#66bb6a" stroke-width="3" filter="url(#glow-green)"/>
+
+            <!-- Vertical drops to each drive -->
+            <!-- Drive 1 -->
+            <line x1="180" y1="500" x2="180" y2="546" stroke="#66bb6a" stroke-width="2.5" filter="url(#glow-green)"/>
+            <circle cx="180" cy="500" r="4" fill="#66bb6a"/>
+            <!-- Drive 2 -->
+            <line x1="500" y1="500" x2="500" y2="546" stroke="#66bb6a" stroke-width="2.5" filter="url(#glow-green)"/>
+            <circle cx="500" cy="500" r="4" fill="#66bb6a"/>
+            <!-- Drive 3 -->
+            <line x1="820" y1="500" x2="820" y2="546" stroke="#66bb6a" stroke-width="2.5" filter="url(#glow-green)"/>
+            <circle cx="820" cy="500" r="4" fill="#66bb6a"/>
+            <!-- Drive 4 -->
+            <line x1="1140" y1="500" x2="1140" y2="546" stroke="#66bb6a" stroke-width="2.5" filter="url(#glow-green)"/>
+            <circle cx="1140" cy="500" r="4" fill="#66bb6a"/>
+
+            <!-- ============================================ -->
+            <!-- CONTROL ARROWS (RED): PLC → Drives -->
+            <!-- ============================================ -->
+
+            <!-- Red arrows (Control commands) - offset left of green lines -->
+            <!-- Drive 1 -->
+            <line x1="168" y1="508" x2="168" y2="546" stroke="#e53935" stroke-width="2" marker-end="url(#arrow-red)" filter="url(#glow-red)"/>
+            <!-- Drive 2 -->
+            <line x1="488" y1="508" x2="488" y2="546" stroke="#e53935" stroke-width="2" marker-end="url(#arrow-red)" filter="url(#glow-red)"/>
+            <!-- Drive 3 -->
+            <line x1="808" y1="508" x2="808" y2="546" stroke="#e53935" stroke-width="2" marker-end="url(#arrow-red)" filter="url(#glow-red)"/>
+            <!-- Drive 4 -->
+            <line x1="1128" y1="508" x2="1128" y2="546" stroke="#e53935" stroke-width="2" marker-end="url(#arrow-red)" filter="url(#glow-red)"/>
+
+            <!-- ============================================ -->
+            <!-- READ ARROWS (BLUE): Drives → PLC -->
+            <!-- ============================================ -->
+
+            <!-- Blue arrows (Read signals) - offset right of green lines -->
+            <!-- Drive 1 -->
+            <line x1="192" y1="546" x2="192" y2="508" stroke="#42a5f5" stroke-width="2" marker-end="url(#arrow-blue)" filter="url(#glow-blue)"/>
+            <!-- Drive 2 -->
+            <line x1="512" y1="546" x2="512" y2="508" stroke="#42a5f5" stroke-width="2" marker-end="url(#arrow-blue)" filter="url(#glow-blue)"/>
+            <!-- Drive 3 -->
+            <line x1="832" y1="546" x2="832" y2="508" stroke="#42a5f5" stroke-width="2" marker-end="url(#arrow-blue)" filter="url(#glow-blue)"/>
+            <!-- Drive 4 -->
+            <line x1="1152" y1="546" x2="1152" y2="508" stroke="#42a5f5" stroke-width="2" marker-end="url(#arrow-blue)" filter="url(#glow-blue)"/>
+
+            <!-- ============================================ -->
+            <!-- ARROW LABELS on connections -->
+            <!-- ============================================ -->
+
+            <!-- Labels between switch and drives -->
+            <!-- Drive 1 labels -->
+            <text x="145" y="535" font-family="'Roboto Mono', monospace" font-size="8" fill="#e53935" font-weight="500">CMD</text>
+            <text x="196" y="535" font-family="'Roboto Mono', monospace" font-size="8" fill="#42a5f5" font-weight="500">STS</text>
+
+            <!-- Drive 2 labels -->
+            <text x="465" y="535" font-family="'Roboto Mono', monospace" font-size="8" fill="#e53935" font-weight="500">CMD</text>
+            <text x="516" y="535" font-family="'Roboto Mono', monospace" font-size="8" fill="#42a5f5" font-weight="500">STS</text>
+
+            <!-- Drive 3 labels -->
+            <text x="785" y="535" font-family="'Roboto Mono', monospace" font-size="8" fill="#e53935" font-weight="500">CMD</text>
+            <text x="836" y="535" font-family="'Roboto Mono', monospace" font-size="8" fill="#42a5f5" font-weight="500">STS</text>
+
+            <!-- Drive 4 labels -->
+            <text x="1105" y="535" font-family="'Roboto Mono', monospace" font-size="8" fill="#e53935" font-weight="500">CMD</text>
+            <text x="1156" y="535" font-family="'Roboto Mono', monospace" font-size="8" fill="#42a5f5" font-weight="500">STS</text>
+
+            <!-- ============================================ -->
+            <!-- PROTOCOL LABELS ON BUS -->
+            <!-- ============================================ -->
+            <rect x="280" y="484" width="200" height="18" rx="3" fill="#0a1a0a" stroke="#3a6a3a" stroke-width="0.8" opacity="0.95"/>
+            <text x="380" y="497" font-family="'Roboto Mono', monospace" font-size="10" fill="#66bb6a" text-anchor="middle" font-weight="500">Modbus TCP (Puerto 502)</text>
+
+            <rect x="860" y="484" width="200" height="18" rx="3" fill="#0a1a0a" stroke="#3a6a3a" stroke-width="0.8" opacity="0.95"/>
+            <text x="960" y="497" font-family="'Roboto Mono', monospace" font-size="10" fill="#66bb6a" text-anchor="middle" font-weight="500">Modbus TCP (Puerto 502)</text>
+
+            <!-- ============================================ -->
+            <!-- DATA FLOW INDICATORS (on PLC side) -->
+            <!-- ============================================ -->
+
+            <!-- Right side info panel -->
+            <g transform="translate(700, 70)">
+                <rect x="0" y="0" width="280" height="280" rx="6" fill="#0a0a1a" stroke="#2a2a4a" stroke-width="1.5" opacity="0.95"/>
+                <rect x="0" y="0" width="280" height="28" rx="6" fill="#1a1a3a"/>
+                <rect x="0" y="22" width="280" height="6" fill="#1a1a3a"/>
+                <text x="140" y="19" font-family="'Roboto Condensed', sans-serif" font-size="11" fill="#8ab4f8" font-weight="700" text-anchor="middle" letter-spacing="1">TABLA DE DIRECCIONAMIENTO</text>
+
+                <!-- Table headers -->
+                <text x="15" y="50" font-family="'Roboto Mono', monospace" font-size="9" fill="#5a7a9a" font-weight="700">DISPOSITIVO</text>
+                <text x="120" y="50" font-family="'Roboto Mono', monospace" font-size="9" fill="#5a7a9a" font-weight="700">IP</text>
+                <text x="230" y="50" font-family="'Roboto Mono', monospace" font-size="9" fill="#5a7a9a" font-weight="700">ROL</text>
+                <line x1="10" y1="55" x2="270" y2="55" stroke="#2a2a4a" stroke-width="0.5"/>
+
+                <!-- PLC Row -->
+                <rect x="5" y="60" width="270" height="22" rx="2" fill="#0d2240" opacity="0.5"/>
+                <text x="15" y="75" font-family="'Roboto Mono', monospace" font-size="9" fill="#3a7bd5" font-weight="500">PLC S7-1215C</text>
+                <text x="120" y="75" font-family="'Roboto Mono', monospace" font-size="9" fill="#66bb6a">192.168.10.5</text>
+                <text x="230" y="75" font-family="'Roboto Mono', monospace" font-size="9" fill="#8ab4f8">Maestro</text>
+
+                <!-- Drive 1 Row -->
+                <rect x="5" y="86" width="270" height="22" rx="2" fill="#2a0a0a" opacity="0.3"/>
+                <text x="15" y="101" font-family="'Roboto Mono', monospace" font-size="9" fill="#e53935" font-weight="500">transC_X</text>
+                <text x="120" y="101" font-family="'Roboto Mono', monospace" font-size="9" fill="#66bb6a">192.168.10.101</text>
+                <text x="230" y="101" font-family="'Roboto Mono', monospace" font-size="9" fill="#ef9a9a">Esclavo</text>
+
+                <!-- Drive 2 Row -->
+                <rect x="5" y="112" width="270" height="22" rx="2" fill="#2a0a0a" opacity="0.3"/>
+                <text x="15" y="127" font-family="'Roboto Mono', monospace" font-size="9" fill="#e53935" font-weight="500">transC_Y</text>
+                <text x="120" y="127" font-family="'Roboto Mono', monospace" font-size="9" fill="#66bb6a">192.168.10.102</text>
+                <text x="230" y="127" font-family="'Roboto Mono', monospace" font-size="9" fill="#ef9a9a">Esclavo</text>
+
+                <!-- Drive 3 Row -->
+                <rect x="5" y="138" width="270" height="22" rx="2" fill="#2a0a0a" opacity="0.3"/>
+                <text x="15" y="153" font-family="'Roboto Mono', monospace" font-size="9" fill="#e53935" font-weight="500">transC_Z1</text>
+                <text x="120" y="153" font-family="'Roboto Mono', monospace" font-size="9" fill="#66bb6a">192.168.10.103</text>
+                <text x="230" y="153" font-family="'Roboto Mono', monospace" font-size="9" fill="#ef9a9a">Esclavo</text>
+
+                <!-- Drive 4 Row -->
+                <rect x="5" y="164" width="270" height="22" rx="2" fill="#2a0a0a" opacity="0.3"/>
+                <text x="15" y="179" font-family="'Roboto Mono', monospace" font-size="9" fill="#e53935" font-weight="500">transC_Z2</text>
+                <text x="120" y="179" font-family="'Roboto Mono', monospace" font-size="9" fill="#66bb6a">192.168.10.104</text>
+                <text x="230" y="179" font-family="'Roboto Mono', monospace" font-size="9" fill="#ef9a9a">Esclavo</text>
+
+                <!-- HMI Row -->
+                <rect x="5" y="190" width="270" height="22" rx="2" fill="#0d2240" opacity="0.5"/>
+                <text x="15" y="205" font-family="'Roboto Mono', monospace" font-size="9" fill="#3a7bd5" font-weight="500">HMI DOP11C-51</text>
+                <text x="120" y="205" font-family="'Roboto Mono', monospace" font-size="9" fill="#6a8ab8">Directo al PLC</text>
+                <text x="230" y="205" font-family="'Roboto Mono', monospace" font-size="9" fill="#8ab4f8">HMI</text>
+
+                <!-- Separator -->
+                <line x1="10" y1="220" x2="270" y2="220" stroke="#2a2a4a" stroke-width="0.5"/>
+
+                <!-- Communication summary -->
+                <text x="15" y="240" font-family="'Roboto Mono', monospace" font-size="9" fill="#5a7a9a">Protocolo: Modbus TCP</text>
+                <text x="15" y="255" font-family="'Roboto Mono', monospace" font-size="9" fill="#5a7a9a">Puerto: 502</text>
+                <text x="15" y="270" font-family="'Roboto Mono', monospace" font-size="9" fill="#5a7a9a">Subred: 255.255.255.0</text>
+            </g>
+
+        </svg>
+    </div>
+
+    <!-- Legend Section -->
+    <div class="legend-section">
+        <div class="legend-group">
+            <h3>Colores de Dispositivos</h3>
+            <div class="legend-item">
+                <div class="legend-color-box" style="background: linear-gradient(135deg, #0d2240, #1a3a6e); border-color: #3a7bd5;"></div>
+                <span><strong style="color: #3a7bd5;">Azul</strong> — Dispositivos Siemens (PLC S7-1215C, HMI DOP11C)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color-box" style="background: linear-gradient(135deg, #2a0a0a, #4a1515); border-color: #e53935;"></div>
+                <span><strong style="color: #e53935;">Rojo</strong> — Drives SEW MOVIDRIVE B (transC_X, Y, Z1, Z2)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color-box" style="background: linear-gradient(135deg, #0a2a0a, #1a4a1a); border-color: #66bb6a;"></div>
+                <span><strong style="color: #66bb6a;">Verde</strong> — Red Ethernet Industrial / Switch SCALANCE X208</span>
+            </div>
+        </div>
+
+        <div class="legend-group">
+            <h3>Flechas de Comunicación</h3>
+            <div class="legend-item">
+                <div class="legend-arrow">
+                    <svg viewBox="0 0 40 16">
+                        <defs>
+                            <marker id="la-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e53935"/></marker>
+                        </defs>
+                        <line x1="2" y1="8" x2="32" y2="8" stroke="#e53935" stroke-width="2.5" marker-end="url(#la-red)"/>
+                    </svg>
+                </div>
+                <span><strong style="color: #e53935;">Flecha Roja (CMD)</strong> — Comandos de control: PLC → Drives (escritura de registros Modbus)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-arrow">
+                    <svg viewBox="0 0 40 16">
+                        <defs>
+                            <marker id="la-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#42a5f5"/></marker>
+                        </defs>
+                        <line x1="2" y1="8" x2="32" y2="8" stroke="#42a5f5" stroke-width="2.5" marker-end="url(#la-blue)"/>
+                    </svg>
+                </div>
+                <span><strong style="color: #42a5f5;">Flecha Azul (STS)</strong> — Señales de lectura: Drives → PLC (lectura de registros Modbus)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-arrow">
+                    <svg viewBox="0 0 40 16">
+                        <line x1="2" y1="8" x2="38" y2="8" stroke="#66bb6a" stroke-width="2.5"/>
+                    </svg>
+                </div>
+                <span><strong style="color: #66bb6a;">Línea Verde</strong> — Enlace Ethernet físico (cable de red industrial)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-arrow">
+                    <svg viewBox="0 0 40 16">
+                        <line x1="2" y1="8" x2="38" y2="8" stroke="#3a7bd5" stroke-width="2.5" stroke-dasharray="6,4"/>
+                    </svg>
+                </div>
+                <span><strong style="color: #3a7bd5;">Línea Azul Punteada</strong> — Conexión directa PLC ↔ HMI</span>
+            </div>
+        </div>
+
+        <div class="legend-group">
+            <h3>Protocolo de Comunicación</h3>
+            <div class="legend-item">
+                <span><strong style="color: #66bb6a;">Modbus TCP</strong> — Puerto 502, sobre Ethernet Industrial 10/100 Mbps</span>
+            </div>
+            <div class="legend-item">
+                <span><strong style="color: #8ab4f8;">Topología:</strong> Estrella vía Switch SCALANCE X208 (8 puertos)</span>
+            </div>
+            <div class="legend-item">
+                <span><strong style="color: #8ab4f8;">Arquitectura:</strong> Maestro (PLC) / Esclavo (Drives SEW)</span>
+            </div>
+            <div class="legend-item">
+                <span><strong style="color: #8ab4f8;">Subred:</strong> 192.168.10.0/24 — Máscara: 255.255.255.0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="diagram-footer">
+        <span>Transelevador de Congelado — Diagrama de Arquitectura de Comunicación</span>
+        <span>Jesús Carlos García — Supervisor Eléctrico-Instrumental</span>
+    </div>
+</div>
+
+</body>
+</html>
