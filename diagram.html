@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSELEVADOR DE CONGELADO – ARQUITECTURA DE COMUNICACIÓN Y CONEXIONADO</title>
+    <style>
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background: linear-gradient(135deg, #e8eef2 0%, #f5f7fa 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .diagram-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            max-width: 1400px;
+            width: 100%;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a1a1a;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 4px solid #0066cc;
+            padding-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .device-box {
+            stroke-width: 2.5;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .plc-box {
+            fill: #0066cc;
+            stroke: #004499;
+        }
+
+        .hmi-box {
+            fill: #3399ff;
+            stroke: #0066cc;
+        }
+
+        .switch-box {
+            fill: #28a745;
+            stroke: #1e7e34;
+        }
+
+        .drive-box {
+            fill: #dc3545;
+            stroke: #a71d2a;
+        }
+
+        .device-label {
+            fill: white;
+            font-size: 14px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+
+        .device-detail {
+            fill: white;
+            font-size: 11px;
+            text-anchor: middle;
+        }
+
+        .ethernet-line {
+            stroke: #28a745;
+            stroke-width: 3;
+            fill: none;
+        }
+
+        .ethernet-label {
+            fill: #1e7e34;
+            font-size: 11px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+
+        .control-arrow {
+            stroke: #dc3545;
+            stroke-width: 2.5;
+            fill: none;
+            marker-end: url(#arrow-red);
+        }
+
+        .read-arrow {
+            stroke: #0066cc;
+            stroke-width: 2.5;
+            fill: none;
+            marker-end: url(#arrow-blue);
+        }
+
+        .legend-box {
+            fill: #f8f9fa;
+            stroke: #adb5bd;
+            stroke-width: 2;
+        }
+
+        .legend-title {
+            fill: #1a1a1a;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .legend-text {
+            fill: #333;
+            font-size: 12px;
+        }
+
+        .legend-line {
+            stroke-width: 2.5;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .diagram-container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .diagram-container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="diagram-container">
+        <h1>TRANSELEVADOR DE CONGELADO – ARQUITECTURA DE COMUNICACIÓN Y CONEXIONADO</h1>
+        <p class="subtitle">Sistema de Control y Automatización Industrial</p>
+
+        <svg viewBox="0 0 1300 900" xmlns="http://www.w3.org/2000/svg">
+            <!-- Define arrow markers -->
+            <defs>
+                <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5"
+                        markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc3545"/>
+                </marker>
+                <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5"
+                        markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#0066cc"/>
+                </marker>
+            </defs>
+
+            <!-- PLC Siemens S7-1215C Safety CPU -->
+            <g id="plc">
+                <rect x="80" y="200" width="220" height="140" rx="8" class="device-box plc-box"/>
+                <text x="190" y="230" class="device-label">PLC SIEMENS</text>
+                <text x="190" y="250" class="device-label">S7-1215C Safety CPU</text>
+                <text x="190" y="275" class="device-detail">Maestro Modbus TCP</text>
+                <text x="190" y="295" class="device-detail">IP: 192.168.10.5</text>
+                <text x="190" y="315" class="device-detail">Firmware: Versión Actual</text>
+            </g>
+
+            <!-- HMI Siemens DOP11C -->
+            <g id="hmi">
+                <rect x="80" y="30" width="220" height="120" rx="8" class="device-box hmi-box"/>
+                <text x="190" y="65" class="device-label">HMI SIEMENS</text>
+                <text x="190" y="85" class="device-label">DOP11C-51</text>
+                <text x="190" y="110" class="device-detail">Firmware: 4.99</text>
+                <text x="190" y="130" class="device-detail">Conexión Directa a PLC</text>
+            </g>
+
+            <!-- Connection HMI to PLC -->
+            <line x1="190" y1="150" x2="190" y2="200" class="ethernet-line"/>
+            <text x="210" y="180" class="ethernet-label">Ethernet</text>
+
+            <!-- Switch Industrial Siemens SCALANCE X208 -->
+            <g id="switch">
+                <rect x="500" y="220" width="280" height="100" rx="8" class="device-box switch-box"/>
+                <text x="640" y="250" class="device-label">SWITCH INDUSTRIAL</text>
+                <text x="640" y="270" class="device-label">SIEMENS SCALANCE X208</text>
+                <text x="640" y="295" class="device-detail">Red Ethernet Industrial</text>
+            </g>
+
+            <!-- Connection PLC to Switch -->
+            <line x1="300" y1="270" x2="500" y2="270" class="ethernet-line"/>
+            <text x="400" y="260" class="ethernet-label">Modbus TCP</text>
+            <text x="400" y="275" class="ethernet-label">(Puerto 502)</text>
+
+            <!-- Drive 1: transC_X MDX61B0450-503 -->
+            <g id="drive1">
+                <rect x="900" y="50" width="280" height="110" rx="8" class="device-box drive-box"/>
+                <text x="1040" y="75" class="device-label">DRIVE SEW MOVIDRIVE B</text>
+                <text x="1040" y="95" class="device-detail">transC_X MDX61B0450-503</text>
+                <text x="1040" y="115" class="device-detail">Firmware: 6.18 | IP: 192.168.10.101</text>
+                <text x="1040" y="135" class="device-detail">Eje X</text>
+            </g>
+
+            <!-- Drive 2: transC_Y MDX61B0300-503 -->
+            <g id="drive2">
+                <rect x="900" y="190" width="280" height="110" rx="8" class="device-box drive-box"/>
+                <text x="1040" y="215" class="device-label">DRIVE SEW MOVIDRIVE B</text>
+                <text x="1040" y="235" class="device-detail">transC_Y MDX61B0300-503</text>
+                <text x="1040" y="255" class="device-detail">Firmware: 6.18 | IP: 192.168.10.102</text>
+                <text x="1040" y="275" class="device-detail">Eje Y</text>
+            </g>
+
+            <!-- Drive 3: transC_Z1 MDX61B0040-5A3 -->
+            <g id="drive3">
+                <rect x="900" y="330" width="280" height="110" rx="8" class="device-box drive-box"/>
+                <text x="1040" y="355" class="device-label">DRIVE SEW MOVIDRIVE B</text>
+                <text x="1040" y="375" class="device-detail">transC_Z1 MDX61B0040-5A3</text>
+                <text x="1040" y="395" class="device-detail">Firmware: 6.18 | IP: 192.168.10.103</text>
+                <text x="1040" y="415" class="device-detail">Eje Z1</text>
+            </g>
+
+            <!-- Drive 4: transC_Z2 MDX61B0040-5A3 -->
+            <g id="drive4">
+                <rect x="900" y="470" width="280" height="110" rx="8" class="device-box drive-box"/>
+                <text x="1040" y="495" class="device-label">DRIVE SEW MOVIDRIVE B</text>
+                <text x="1040" y="515" class="device-detail">transC_Z2 MDX61B0040-5A3</text>
+                <text x="1040" y="535" class="device-detail">Firmware: 6.18 | IP: 192.168.10.104</text>
+                <text x="1040" y="555" class="device-detail">Eje Z2</text>
+            </g>
+
+            <!-- Ethernet connections from Switch to Drives -->
+            <!-- To Drive 1 -->
+            <line x1="780" y1="250" x2="850" y2="105" class="ethernet-line"/>
+            <line x1="850" y1="105" x2="900" y2="105" class="ethernet-line"/>
+
+            <!-- To Drive 2 -->
+            <line x1="780" y1="260" x2="900" y2="245" class="ethernet-line"/>
+
+            <!-- To Drive 3 -->
+            <line x1="780" y1="280" x2="850" y2="385" class="ethernet-line"/>
+            <line x1="850" y1="385" x2="900" y2="385" class="ethernet-line"/>
+
+            <!-- To Drive 4 -->
+            <line x1="780" y1="290" x2="850" y2="525" class="ethernet-line"/>
+            <line x1="850" y1="525" x2="900" y2="525" class="ethernet-line"/>
+
+            <!-- Control Arrows (Red - PLC to Drives) -->
+            <path d="M 300 280 L 400 280 L 480 250" class="control-arrow"/>
+            <text x="360" y="295" style="fill:#dc3545; font-size:10px; font-weight:bold;">Comandos</text>
+
+            <!-- Read Arrows (Blue - Drives to PLC) -->
+            <path d="M 500 240 L 420 240 L 300 260" class="read-arrow"/>
+            <text x="360" y="230" style="fill:#0066cc; font-size:10px; font-weight:bold;">Lecturas</text>
+
+            <!-- Legend -->
+            <g id="legend">
+                <rect x="50" y="650" width="600" height="220" rx="8" class="legend-box"/>
+                <text x="350" y="680" class="legend-title" text-anchor="middle">LEYENDA</text>
+
+                <!-- Color codes -->
+                <rect x="80" y="700" width="40" height="25" rx="4" class="plc-box" style="stroke-width:2"/>
+                <text x="135" y="718" class="legend-text">PLC y HMI Siemens</text>
+
+                <rect x="80" y="735" width="40" height="25" rx="4" class="drive-box" style="stroke-width:2"/>
+                <text x="135" y="753" class="legend-text">Drives SEW MOVIDRIVE B</text>
+
+                <rect x="80" y="770" width="40" height="25" rx="4" class="switch-box" style="stroke-width:2"/>
+                <text x="135" y="788" class="legend-text">Red Ethernet y Switch Industrial</text>
+
+                <!-- Arrow codes -->
+                <line x1="350" y1="712" x2="420" y2="712" class="legend-line control-arrow"/>
+                <text x="435" y="718" class="legend-text">Comandos de Control (PLC → Drives)</text>
+
+                <line x1="350" y1="747" x2="420" y2="747" class="legend-line read-arrow"/>
+                <text x="435" y="753" class="legend-text">Señales de Lectura (Drives → PLC)</text>
+
+                <line x1="350" y1="782" x2="420" y2="782" class="legend-line ethernet-line"/>
+                <text x="435" y="788" class="legend-text">Conexiones Ethernet (Modbus TCP - Puerto 502)</text>
+
+                <!-- Notes -->
+                <text x="80" y="825" class="legend-text" font-style="italic">• Todos los dispositivos están conectados mediante red Ethernet Industrial</text>
+                <text x="80" y="845" class="legend-text" font-style="italic">• Protocolo de comunicación: Modbus TCP en Puerto 502</text>
+            </g>
+
+            <!-- Technical footer -->
+            <text x="1100" y="870" style="fill:#666; font-size:10px; text-anchor:end;">Sistema de Control Industrial - Transelevador de Congelado</text>
+        </svg>
+    </div>
+</body>
+</html>
